@@ -12,7 +12,7 @@ export default async () => {
   const H = { Authorization: "Bearer " + t.access_token };
   const [pl, top] = await Promise.all([
     fetch("https://api.spotify.com/v1/me/playlists?limit=50", { headers: H }).then(r => r.json()),
-    fetch("https://api.spotify.com/v1/me/top/artists?limit=12&time_range=short_term", { headers: H }).then(r => r.json())
+    fetch("https://api.spotify.com/v1/me/top/artists?limit=12&time_range=medium_term", { headers: H }).then(r => r.json())
   ]);
   // Las playlists vienen de más nueva a más antigua; cogemos la primera que tenga "freskito" en el nombre.
   const fresk = (pl.items || []).find(p => /freskito/i.test(p.name || ""));
