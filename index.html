@@ -195,9 +195,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       <a class="btn" href="https://soundcloud.com/user-526539699" target="_blank" rel="noopener">SoundCloud</a>
     </div>
     <div class="cifras">
-      <div class="cifra"><b>166K</b>visualizaciones en TikTok en el último año</div>
-      <div class="cifra"><b>x12</b>seguidores en TikTok en el último año</div>
-      <div class="cifra"><b>+60</b>mezclas publicadas</div>
+      <div class="cifra"><b id="cVis">15,2K</b>visualizaciones el último mes en TikTok e Instagram</div>
+      <div class="cifra"><b id="cSeg">+670</b>seguidores entre TikTok e Instagram</div>
+      <div class="cifra"><b id="cMez">+60</b>mezclas publicadas</div>
     </div>
   </div>
 </header>
@@ -389,6 +389,16 @@ fetch('/.netlify/functions/spotify').then(function(r){return r.ok?r.json():null}
   if(!d) return;
   if(d.playlist){ var f=document.getElementById('spPlaylist'); var u='https://open.spotify.com/embed/playlist/'+d.playlist.id+'?utm_source=generator&theme=0'; if(f.src!==u){ f.src=u; f.title=d.playlist.name; } }
   if(d.artists&&d.artists.length){ var ul=document.getElementById('spTopList'); d.artists.forEach(function(a){ var li=document.createElement('li'); li.textContent=a.name; ul.appendChild(li); }); document.getElementById('spTop').hidden=false; }
+}).catch(function(){});
+</script>
+<script>
+/* Cifras: se leen de stats.json (lo actualiza Claude cada mes) */
+fetch('stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+  if(!d) return;
+  function k(n){ return n>=1000 ? (Math.round(n/100)/10).toString().replace('.',',').replace(/,0$/,'')+'K' : String(n); }
+  if(d.visualizaciones_ultimo_mes) document.getElementById('cVis').textContent=k(d.visualizaciones_ultimo_mes);
+  if(d.seguidores_total) document.getElementById('cSeg').textContent='+'+(Math.floor(d.seguidores_total/10)*10);
+  if(d.mezclas) document.getElementById('cMez').textContent='+'+(Math.floor(d.mezclas/10)*10);
 }).catch(function(){});
 </script>
 </body>
